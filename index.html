@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BossFlow WIKAR FINAL 2.0</title>
+
+<style>
+:root{
+  --green:#2f7d5b;
+  --green2:#dff4e8;
+  --pink:#ffd7e8;
+  --pink2:#fff1f7;
+  --red:#ffe0dc;
+  --yellow:#fff2bf;
+  --blue:#dfeeff;
+  --ink:#20352b;
+  --muted:#6f7f74;
+  --bg:#f7fbf8;
+  --shadow:0 18px 45px rgba(32,53,43,.10);
+}
+*{box-sizing:border-box}
+body{
+  <body>
+}
+.app{display:flex;min-height:100vh}
+.side{
+  width:290px;background:#fff;padding:24px;
+  box-shadow:var(--shadow);position:sticky;top:0;height:100vh;
+}
+.brand{display:flex;gap:13px;align-items:center;margin-bottom:24px}
+.logo{
+  width:54px;height:54px;border-radius:19px;
+  background:linear-gradient(135deg,var(--green2),var(--pink));
+  display:grid;place-items:center;font-size:31px;
+}
+.brand h1{margin:0;font-size:26px}
+.brand p{margin:2px 0;color:var(--muted);font-weight:700}
+.tab{
+  display:block;width:100%;border:0;background:#f2f7f4;margin:7px 0;
+  padding:14px;border-radius:16px;text-align:left;font-weight:900;
+  color:var(--ink);cursor:pointer;
+}
+.tab.active,.tab:hover{
+  background:linear-gradient(135deg,var(--green2),var(--pink2));
+  outline:2px solid rgba(47,125,91,.15);
+}
+.helper{
+  margin-top:26px;background:linear-gradient(160deg,var(--green2),var(--pink2));
+  padding:18px;border-radius:24px;text-align:center;
+}
+.helper .face{font-size:45px}
+.helper span{display:block;color:var(--muted);margin-top:7px;line-height:1.35}
+
+main{flex:1;max-width:1450px;margin:auto;padding:26px 26px 92px}
+.page{display:none}
+.page.active{display:block}
+.topline{
+  display:flex;justify-content:space-between;gap:16px;
+  align-items:center;margin-bottom:18px;
+}
+.topline h2{font-size:34px;margin:0}
+.topline p{color:var(--muted);margin:5px 0}
+.cloud{font-weight:900;color:var(--green)}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+button{
+  border:0;border-radius:16px;padding:13px 16px;background:var(--green);
+  color:#fff;font-weight:900;cursor:pointer;
+  box-shadow:0 8px 22px rgba(47,125,91,.18);
+}
+button.soft{background:#fff;color:var(--green);border:1px solid #d9ecdf}
+button.danger{background:#fff0f0;color:#a53a34;border:1px solid #ffd0cc}
+
+.hero{
+  background:linear-gradient(135deg,#fff,var(--green2),var(--pink2));
+  padding:28px;border-radius:30px;box-shadow:var(--shadow);margin-bottom:17px;
+}
+.pill{
+  background:#fff;border:1px solid #d9ecdf;color:var(--green);
+  border-radius:999px;padding:8px 12px;font-weight:900;display:inline-block;
+}
+.hero h3{font-size:32px;margin:14px 0 8px}
+.hero p{font-size:18px;color:var(--muted);line-height:1.45}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:17px}
+.stat{border-radius:24px;padding:21px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:27px}
+.stat span{color:var(--muted);font-weight:800}
+.green{background:var(--green2)}
+.red{background:var(--red)}
+.blue{background:var(--blue)}
+.yellow{background:var(--yellow)}
+
+.panel{
+  background:#fff;border-radius:27px;padding:21px;
+  box-shadow:var(--shadow);margin-bottom:17px;
+}
+.panel h3{margin-top:0}
+.form{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+input,select,textarea{
+  width:100%;border:1px solid #dce9e1;background:#fbfffc;
+  border-radius:15px;padding:13px;font:inherit;
+}
+textarea{grid-column:span 4;min-height:86px}
+.form button{grid-column:span 4}
+
+.settlement{
+  border:1px solid #e7f0eb;border-radius:24px;padding:18px;
+  margin:13px 0;background:#fff;
+}
+.settleHead{
+  display:flex;justify-content:space-between;gap:15px;align-items:flex-start;
+  border-bottom:1px solid #edf4f0;padding-bottom:13px;margin-bottom:13px;
+}
+.settleHead h4{font-size:20px;margin:0}
+.settleHead p{margin:5px 0;color:var(--muted)}
+.bigAmount{font-size:24px;font-weight:950;color:var(--green);text-align:right}
+.costRow,.simpleRow{
+  display:grid;grid-template-columns:1.2fr .7fr .7fr auto;
+  gap:10px;align-items:center;border-bottom:1px solid #f0f5f2;padding:11px 0;
+}
+.name{font-weight:900}
+.sub{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.35}
+.money{font-weight:950;font-size:18px}
+.tag{
+  display:inline-block;border-radius:999px;padding:7px 10px;
+  font-size:12px;font-weight:950;background:#f2f7f4;
+}
+.tag.pay{background:var(--green2);color:var(--green)}
+.tag.hold{background:var(--red);color:#a13a33}
+.tag.negotiate{background:var(--yellow);color:#805d00}
+.tag.check{background:var(--blue);color:#215a9a}
+.okline{background:var(--green2);border-radius:18px;padding:13px;margin-top:13px;font-weight:900}
+.warnline{background:var(--red);border-radius:18px;padding:13px;margin-top:13px;font-weight:900}
+.mini{
+  padding:8px 10px;border-radius:12px;box-shadow:none;background:#f4f8f5;color:var(--ink);
+}
+.mini.ok{background:var(--green);color:#fff}
+.mini.no{background:#fff0f0;color:#a33a34}
+.row{
+  display:flex;justify-content:space-between;gap:13px;
+  border-bottom:1px solid #edf4f0;padding:13px 0;
+}
+.row b{color:var(--green)}
+.messageBox{min-height:230px}
+.mobileTop,.bottomNav{display:none}
+#toast{
+  position:fixed;right:20px;bottom:86px;background:var(--ink);color:#fff;
+  padding:14px 18px;border-radius:16px;opacity:0;transform:translateY(18px);
+  transition:.25s;font-weight:900;box-shadow:var(--shadow);z-index:9;
+}
+#toast.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+  .app{display:block}
+  .mobileTop{
+    display:flex;gap:12px;align-items:center;padding:14px 16px;background:#fff;
+    box-shadow:var(--shadow);position:sticky;top:0;z-index:5;
+  }
+  .mobileTop .logo{width:48px;height:48px;font-size:27px}
+  .mobileTop h1{margin:0;font-size:22px}
+  .mobileTop p{margin:2px 0;color:var(--muted)}
+  .side{display:none}
+  main{padding:14px 12px 86px}
+  .topline{display:block}
+  .topline h2{font-size:28px}
+  .actions{margin-top:12px}
+  .hero{padding:20px;border-radius:24px}
+  .hero h3{font-size:25px}
+  .hero p{font-size:16px}
+  .stats{grid-template-columns:1fr;gap:10px}
+  .form{grid-template-columns:1fr}
+  textarea,.form button{grid-column:span 1}
+  .settleHead{display:block}
+  .bigAmount{text-align:left;margin-top:8px}
+  .costRow,.simpleRow{
+    grid-template-columns:1fr;gap:5px;background:#fbfffc;
+    border:1px solid #eef5f1;border-radius:16px;margin:8px 0;padding:12px;
+  }
+  .panel{border-radius:22px;padding:16px}
+  .bottomNav{
+    display:grid;grid-template-columns:repeat(5,1fr);position:fixed;
+    bottom:0;left:0;right:0;background:#fff;padding:8px 8px 10px;
+    box-shadow:0 -8px 30px rgba(32,53,43,.12);z-index:6;
+  }
+  .bottomNav button{
+    box-shadow:none;background:#f3f7f4;color:var(--ink);
+    padding:9px 5px;border-radius:15px;font-size:18px;
+  }
+  .bottomNav button.active{
+    background:linear-gradient(135deg,var(--green2),var(--pink2));
+    outline:2px solid rgba(47,125,91,.12);
+  }
+  .bottomNav span{display:block;font-size:10px;margin-top:2px}
+}
+</style>
+</head>
+
+<body>
+<div class="mobileTop">
+  <div class="logo">💸</div>
+  <div><h1>BossFlow</h1><p>WIKAR FINAL 2.0</p></div>
+</div>
+
+<div class="app">
+<aside class="side">
+  <div class="brand">
+    <div class="logo">💸</div>
+    <div><h1>BossFlow</h1><p>WIKAR FINAL 2.0</p></div>
+  </div>
+
+  <button class="tab active" data-page="boss">👔 Szef</button>
+  <button class="tab" data-page="sales">📄 Sprzedaż</button>
+  <button class="tab" data-page="costs">📋 Koszty</button>
+  <button class="tab" data-page="subs">👷 Podwykonawcy</button>
+  <button class="tab" data-page="projects">🏗️ Inwestycje</button>
+  <button class="tab" data-page="report">📊 Raport</button>
+
+  <div class="helper">
+    <div class="face" id="face">😄</div>
+    <b>WIKAR CFO</b>
+    <span id="hint">Panel finansowy WIKAR – pokazuję, co zapłacić z faktury.</span>
+  </div>
+</aside>
+
+<main>
+<section id="boss" class="page active">
+  <div class="topline">
+    <div>
+      <h2>Panel szefa</h2>
+      <p id="today"></p>
+      <p id="cloudStatus" class="cloud">Łączenie z bazą...</p>
+    </div>
+    <div class="actions">
+      <button class="soft" onclick="loadCloud()">Odśwież</button>
+      <button class="soft" onclick="exportCSV()">Eksport CSV</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <span class="pill">Najważniejsza decyzja</span>
+    <h3 id="bossMain">Ładuję dane...</h3>
+    <p id="bossSub">Ty wpisujesz — szef widzi na żywo po wejściu w link.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat green"><b id="incomeSum">0 zł</b><span>Faktury sprzedaży</span></div>
+    <div class="stat red"><b id="costSum">0 zł</b><span>Do zapłaty</span></div>
+    <div class="stat blue"><b id="remainSum">0 zł</b><span>Zostaje dla firmy</span></div>
+  </div>
+
+  <div class="panel">
+    <h3>🔥 Rozliczenia faktur sprzedaży</h3>
+    <div id="settlementList"></div>
+  </div>
+</section>
+
+<section id="sales" class="page">
+  <div class="panel">
+    <h3>➕ Dodaj fakturę sprzedaży</h3>
+    <form id="salesForm" class="form">
+      <input name="sale_no" placeholder="Nr FA sprzedaży" required>
+      <input name="client" placeholder="Odbiorca / Inwestor">
+      <input name="project" placeholder="Inwestycja / MPK" required>
+      <input name="amount" placeholder="Kwota brutto" required>
+      <input name="pay_date" type="date">
+      <textarea name="note" placeholder="Uwagi"></textarea>
+      <button>Dodaj FA sprzedaży</button>
+    </form>
+  </div>
+  <div class="panel">
+    <h3>📄 Lista faktur sprzedaży</h3>
+    <div id="salesList"></div>
+  </div>
+</section>
+
+<section id="costs" class="page">
+  <div class="panel">
+    <h3>➕ Dodaj fakturę kosztową</h3>
+    <form id="costForm" class="form">
+      <input name="cost_no" placeholder="Nr FA kosztowej">
+      <input name="vendor" placeholder="Podwykonawca / dostawca" required>
+      <input name="project" placeholder="Inwestycja / MPK" required>
+      <input name="amount" placeholder="Kwota brutto" required>
+      <input name="due" type="date">
+      <select name="decision">
+        <option value="pay">PŁACIĆ</option>
+        <option value="check">SPRAWDZIĆ</option>
+        <option value="negotiate">NEGOCJOWAĆ</option>
+        <option value="hold">WSTRZYMAĆ</option>
+      </select>
+      <select name="priority">
+        <option value="critical">🔥 Krytyczne</option>
+        <option value="high">⚠️ Ważne</option>
+        <option value="normal">💼 Normalne</option>
+        <option value="low">🧊 Może poczekać</option>
+      </select>
+      <textarea name="comment" placeholder="Komentarz dla szefa"></textarea>
+      <button>Dodaj FA kosztową</button>
+    </form>
+  </div>
+  <div class="panel">
+    <h3>📋 Lista kosztów</h3>
+    <div id="costList"></div>
+  </div>
+</section>
+
+<section id="subs" class="page">
+  <div class="panel">
+    <h3>👷 Rejestr podwykonawców</h3>
+    <form id="subForm" class="form">
+      <input name="name" placeholder="Firma / podwykonawca" required>
+      <input name="nip" placeholder="NIP">
+      <input name="project" placeholder="Inwestycja / MPK" required>
+      <input name="scope" placeholder="Zakres robót / dostaw">
+      <input name="contract_no" placeholder="Umowa / zlecenie">
+      <input name="contract_value" placeholder="Wartość umowy">
+      <input name="paid_amount" placeholder="Zapłacono">
+      <input name="payment_due" type="date">
+      <input name="contact" placeholder="Kontakt">
+      <select name="status">
+        <option value="aktywny">Aktywny</option>
+        <option value="do zapłaty">Do zapłaty</option>
+        <option value="sporny">Sporny</option>
+        <option value="zakończony">Zakończony</option>
+      </select>
+      <select name="priority">
+        <option value="critical">🔥 Krytyczny</option>
+        <option value="high">⚠️ Ważny</option>
+        <option value="normal">Normalny</option>
+        <option value="low">Może poczekać</option>
+      </select>
+      <textarea name="note" placeholder="Komentarz Kasi / ryzyko / uwagi"></textarea>
+      <button>Dodaj podwykonawcę</button>
+    </form>
+  </div>
+  <div class="panel">
+    <h3>📒 Lista podwykonawców</h3>
+    <div id="subsList"></div>
+  </div>
+</section>
+
+<section id="projects" class="page">
+  <div class="panel">
+    <h3>🏗️ Podsumowanie inwestycji / MPK</h3>
+    <div id="projectSummary"></div>
+  </div>
+</section>
+
+<section id="report" class="page">
+  <div class="panel">
+    <h3>📊 Raport CFO dla szefa</h3>
+    <div id="reportText"></div>
+  </div>
+  <div class="panel">
+    <h3>📩 Wiadomość do wysłania szefowi</h3>
+    <textarea id="messageBox" class="messageBox"></textarea>
+    <button onclick="copyMsg()">Kopiuj wiadomość</button>
+  </div>
+</section>
+</main>
+
+<nav class="bottomNav">
+  <button class="mnav active" data-page="boss">👔<span>Szef</span></button>
+  <button class="mnav" data-page="sales">📄<span>Sprzedaż</span></button>
+  <button class="mnav" data-page="costs">📋<span>Koszty</span></button>
+  <button class="mnav" data-page="subs">👷<span>Podwyk.</span></button>
+  <button class="mnav" data-page="report">📊<span>Raport</span></button>
+</nav>
+</div>
+
+<div id="toast"></div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+
+const supabase = createClient(
+  'https://zypgiqtnheuzbijvjeim.supabase.co',
+  'sb_publishable_NWu38ZSc6Mt5RrHqXGw5ug_YkbdpWFB'
+);
+
+let db = { sales: [], costs: [], subs: [] };
+
+const PLN = new Intl.NumberFormat('pl-PL', { style:'currency', currency:'PLN' });
+
+function val(x){
+  return Number(String(x || '0').replace(',', '.')) || 0;
+}
+
+function toast(t){
+  let e = document.getElementById('toast');
+  e.textContent = t;
+  e.classList.add('show');
+  setTimeout(function(){ e.classList.remove('show'); }, 2200);
+}
+
+function dec(d){
+  return {pay:'PŁACIĆ',check:'SPRAWDZIĆ',negotiate:'NEGOCJOWAĆ',hold:'WSTRZYMAĆ'}[d] || d || '';
+}
+
+function pr(p){
+  return {critical:'🔥 Krytyczne',high:'⚠️ Ważne',normal:'💼 Normalne',low:'🧊 Może poczekać'}[p] || p || '';
+}
+
+function activeCosts(){
+  return db.costs.filter(function(c){
+    return c.status !== 'paid' && c.status !== 'blocked';
+  });
+}
+
+function setStatus(t, ok){
+  let e = document.getElementById('cloudStatus');
+  e.textContent = t;
+  e.style.color = ok === false ? '#a53a34' : '#2f7d5b';
+}
+
+window.loadCloud = async function(){
+  try{
+    setStatus('Ładuję dane z chmury...', true);
+
+    let s = await supabase.from('sales').select('*').order('created_at', {ascending:false});
+    let c = await supabase.from('costs').select('*').order('created_at', {ascending:false});
+    let sub = await supabase.from('subcontractors').select('*').order('created_at', {ascending:false});
+
+    if(s.error) throw s.error;
+    if(c.error) throw c.error;
+    if(sub.error) throw sub.error;
+
+    db.sales = s.data || [];
+    db.costs = c.data || [];
+    db.subs = sub.data || [];
+
+    setStatus('Połączono z chmurą WIKAR ✅', true);
+    render();
+  }catch(e){
+    console.error(e);
+    setStatus('Błąd bazy: ' + e.message, false);
+    toast('Błąd bazy: ' + e.message);
+  }
+};
+
+function costsFor(project){
+  return activeCosts().filter(function(c){
+    return String(c.project || '').trim().toLowerCase() === String(project || '').trim().toLowerCase();
+  });
+}
+
+function subsFor(project){
+  return db.subs.filter(function(s){
+    return String(s.project || '').trim().toLowerCase() === String(project || '').trim().toLowerCase();
+  });
+}
+
+function settlement(s){
+  let costs = costsFor(s.project);
+  let subs = subsFor(s.project);
+  let sum = costs.reduce(function(a,c){ return a + val(c.amount); }, 0);
+  let remain = val(s.amount) - sum;
+
+  let rows = '';
+
+  if(costs.length){
+    rows = costs.map(function(c){
+      return '<div class="costRow">' +
+        '<div><div class="name">' + (c.vendor || '') + '</div>' +
+        '<div class="sub">' + (c.cost_no || '') + ' · ' + pr(c.priority) + '<br><b>Komentarz:</b> ' + (c.comment || 'brak') + '</div></div>' +
+        '<div class="money">' + PLN.format(val(c.amount)) + '</div>' +
+        '<div><span class="tag ' + (c.decision || '') + '">' + dec(c.decision) + '</span></div>' +
+        '<button class="mini ok" onclick="payCost(\'' + c.id + '\')">Zapłacone</button>' +
+      '</div>';
+    }).join('');
+  }else{
+    rows = '<p class="sub">Brak kosztów dla tej inwestycji.</p>';
+  }
+
+  let subRows = '';
+  if(subs.length){
+    subRows = '<div class="sub"><b>Podwykonawcy w inwestycji:</b><br>' +
+      subs.map(function(x){
+        return '• ' + (x.name || '') + ' — termin: ' + (x.payment_due || '-') + ' — zostało: ' + PLN.format(val(x.remaining_amount));
+      }).join('<br>') +
+    '</div>';
+  }
+
+  return '<div class="settlement">' +
+    '<div class="settleHead">' +
+      '<div><h4>' + (s.sale_no || '') + ' · ' + (s.project || '') + '</h4>' +
+      '<p>' + (s.client || '') + ' · ' + (s.pay_date || '') + '</p>' +
+      '<p>' + (s.note || '') + '</p></div>' +
+      '<div class="bigAmount">' + PLN.format(val(s.amount)) + '</div>' +
+    '</div>' +
+    rows +
+    subRows +
+    '<div class="' + (remain >= 0 ? 'okline' : 'warnline') + '">Z faktury zostaje dla firmy: ' + PLN.format(remain) + '</div>' +
+  '</div>';
+}
+
+function render(){
+  document.getElementById('today').textContent = new Date().toLocaleDateString('pl-PL', {
+    weekday:'long', year:'numeric', month:'long', day:'numeric'
+  });
+
+  let income = db.sales.reduce(function(a,s){ return a + val(s.amount); }, 0);
+  let costs = activeCosts().reduce(function(a,c){ return a + val(c.amount); }, 0);
+
+  document.getElementById('incomeSum').textContent = PLN.format(income);
+  document.getElementById('costSum').textContent = PLN.format(costs);
+  document.getElementById('remainSum').textContent = PLN.format(income - costs);
+  document.getElementById('face').textContent = income - costs >= 0 ? '😄' : '🚨';
+
+  let f = db.sales[0];
+  document.getElementById('bossMain').textContent = f
+    ? 'Rozlicz fakturę ' + (f.sale_no || '') + ': zobacz, które FA kosztowe zapłacić.'
+    : 'Dodaj fakturę sprzedaży i koszty.';
+
+  document.getElementById('bossSub').textContent = f
+    ? 'System bierze aktywne koszty i podwykonawców z inwestycji: ' + (f.project || '') + '.'
+    : 'Ty wpisujesz — szef widzi na żywo.';
+
+  document.getElementById('settlementList').innerHTML = db.sales.length
+    ? db.sales.map(settlement).join('')
+    : '<p class="sub">Brak faktur sprzedaży.</p>';
+
+  document.getElementById('salesList').innerHTML = db.sales.length
+    ? db.sales.map(function(s){
+      return '<div class="simpleRow">' +
+        '<div><div class="name">' + (s.sale_no || '') + '</div><div class="sub">' + (s.client || '') + ' · ' + (s.project || '') + '</div></div>' +
+        '<div class="money">' + PLN.format(val(s.amount)) + '</div>' +
+        '<div>' + (s.pay_date || '') + '</div>' +
+        '<button class="mini no" onclick="delSale(\'' + s.id + '\')">Usuń</button>' +
+      '</div>';
+    }).join('')
+    : 'Brak.';
+
+  document.getElementById('costList').innerHTML = db.costs.length
+    ? db.costs.map(function(c){
+      return '<div class="simpleRow">' +
+        '<div><div class="name">' + (c.vendor || '') + '</div><div class="sub">' + (c.cost_no || '') + ' · ' + (c.project || '') + '<br>' + (c.comment || '') + '</div></div>' +
+        '<div class="money">' + PLN.format(val(c.amount)) + '</div>' +
+        '<div><span class="tag ' + (c.decision || '') + '">' + dec(c.decision) + '</span></div>' +
+        '<button class="mini no" onclick="delCost(\'' + c.id + '\')">Usuń</button>' +
+      '</div>';
+    }).join('')
+    : 'Brak.';
+
+  document.getElementById('subsList').innerHTML = db.subs.length
+    ? db.subs.map(function(s){
+      return '<div class="simpleRow">' +
+        '<div><div class="name">' + (s.name || '') + '</div><div class="sub">' + (s.project || '') + ' · ' + (s.scope || '') + '<br>Termin zapłaty: ' + (s.payment_due || '-') + '<br>' + (s.note || '') + '</div></div>' +
+        '<div class="money">' + PLN.format(val(s.contract_value)) + '</div>' +
+        '<div>' + (s.status || '') + '</div>' +
+        '<button class="mini no" onclick="delSub(\'' + s.id + '\')">Usuń</button>' +
+      '</div>';
+    }).join('')
+    : 'Brak podwykonawców.';
+
+  renderProjects();
+  renderReport();
+  buildMessage();
+}
+
+function renderProjects(){
+  let p = {};
+
+  db.sales.forEach(function(s){
+    p[s.project] = p[s.project] || {i:0,c:0,sub:0};
+    p[s.project].i += val(s.amount);
+  });
+
+  activeCosts().forEach(function(c){
+    p[c.project] = p[c.project] || {i:0,c:0,sub:0};
+    p[c.project].c += val(c.amount);
+  });
+
+  db.subs.forEach(function(s){
+    p[s.project] = p[s.project] || {i:0,c:0,sub:0};
+    p[s.project].sub += val(s.remaining_amount);
+  });
+
+  let html = Object.keys(p).length
+    ? Object.entries(p).map(function(entry){
+      let k = entry[0];
+      let v = entry[1];
+      return '<div class="row"><span>' + k + '<br><small>Sprzedaż: ' + PLN.format(v.i) + ' · Koszty: ' + PLN.format(v.c) + ' · Zostało podwyk.: ' + PLN.format(v.sub) + '</small></span><b>' + PLN.format(v.i-v.c) + '</b></div>';
+    }).join('')
+    : 'Brak danych.';
+
+  document.getElementById('projectSummary').innerHTML = html;
+}
+
+function renderReport(){
+  let pay = activeCosts().filter(function(c){ return c.decision === 'pay'; }).reduce(function(a,c){ return a + val(c.amount); }, 0);
+  let check = activeCosts().filter(function(c){ return c.decision === 'check'; }).reduce(function(a,c){ return a + val(c.amount); }, 0);
+  let hold = activeCosts().filter(function(c){ return c.decision === 'hold'; }).reduce(function(a,c){ return a + val(c.amount); }, 0);
+
+  document.getElementById('reportText').innerHTML =
+    '<div class="row"><span>Do zapłaty wg PŁACIĆ</span><b>' + PLN.format(pay) + '</b></div>' +
+    '<div class="row"><span>Do sprawdzenia</span><b>' + PLN.format(check) + '</b></div>' +
+    '<div class="row"><span>Wstrzymane</span><b>' + PLN.format(hold) + '</b></div>' +
+    '<p><b>Wniosek:</b> najpierw płatności PŁACIĆ, krytyczne i podwykonawcy z najbliższym terminem zapłaty.</p>';
+}
+
+function buildMessage(){
+  let s = db.sales[0];
+
+  if(!s){
+    document.getElementById('messageBox').value = 'Brak faktury sprzedaży do rozliczenia.';
+    return;
+  }
+
+  let nl = String.fromCharCode(10);
+  let costs = costsFor(s.project);
+  let subs = subsFor(s.project);
+  let sum = costs.reduce(function(a,c){ return a + val(c.amount); }, 0);
+
+  let lines = costs.map(function(c){
+    return '- ' + (c.vendor || '') + ', ' + (c.cost_no || '') + ': ' +
+      PLN.format(val(c.amount)) + ' → ' + dec(c.decision) +
+      ' (' + (c.comment || 'bez komentarza') + ')';
+  }).join(nl);
+
+  let subLines = subs.map(function(x){
+    return '- ' + (x.name || '') + ': termin ' + (x.payment_due || '-') +
+      ', zostało ' + PLN.format(val(x.remaining_amount));
+  }).join(nl);
+
+  document.getElementById('messageBox').value =
+    '💸 ROZLICZENIE FA SPRZEDAŻY: ' + (s.sale_no || '') + nl +
+    'Inwestycja: ' + (s.project || '') + nl +
+    'Wpływ / wartość faktury: ' + PLN.format(val(s.amount)) + nl +
+    nl +
+    'Z tej faktury proponuję zapłacić:' + nl +
+    (lines || '- brak aktywnych faktur kosztowych') + nl +
+    nl +
+    'Podwykonawcy w inwestycji:' + nl +
+    (subLines || '- brak podwykonawców') + nl +
+    nl +
+    'Suma aktywnych kosztów: ' + PLN.format(sum) + nl +
+    'Zostaje dla firmy: ' + PLN.format(val(s.amount)-sum) + nl +
+    nl +
+    'Proszę o decyzję, które przelewy zatwierdzamy.';
+}
+
+document.getElementById('salesForm').onsubmit = async function(e){
+  e.preventDefault();
+  let f = new FormData(e.target);
+
+  let row = {
+    sale_no:f.get('sale_no'),
+    client:f.get('client') || '',
+    project:f.get('project'),
+    amount:val(f.get('amount')),
+    pay_date:f.get('pay_date') || null,
+    note:f.get('note') || ''
+  };
+
+  let r = await supabase.from('sales').insert([row]);
+  if(r.error){ toast('Błąd: ' + r.error.message); return; }
+
+  e.target.reset();
+  toast('Dodano FA sprzedaży');
+  loadCloud();
+};
+
+document.getElementById('costForm').onsubmit = async function(e){
+  e.preventDefault();
+  let f = new FormData(e.target);
+
+  let row = {
+    cost_no:f.get('cost_no') || '',
+    vendor:f.get('vendor'),
+    project:f.get('project'),
+    amount:val(f.get('amount')),
+    due:f.get('due') || null,
+    decision:f.get('decision'),
+    priority:f.get('priority'),
+    comment:f.get('comment') || '',
+    status:'open'
+  };
+
+  let r = await supabase.from('costs').insert([row]);
+  if(r.error){ toast('Błąd: ' + r.error.message); return; }
+
+  e.target.reset();
+  toast('Dodano FA kosztową');
+  loadCloud();
+};
+
+document.getElementById('subForm').onsubmit = async function(e){
+  e.preventDefault();
+  let f = new FormData(e.target);
+  let contract = val(f.get('contract_value'));
+  let paid = val(f.get('paid_amount'));
+
+  let row = {
+    name:f.get('name'),
+    nip:f.get('nip') || '',
+    project:f.get('project'),
+    scope:f.get('scope') || '',
+    contract_no:f.get('contract_no') || '',
+    contract_value:contract,
+    paid_amount:paid,
+    remaining_amount:Math.max(contract-paid,0),
+    payment_due:f.get('payment_due') || null,
+    contact:f.get('contact') || '',
+    status:f.get('status') || '',
+    priority:f.get('priority') || '',
+    note:f.get('note') || ''
+  };
+
+  let r = await supabase.from('subcontractors').insert([row]);
+  if(r.error){ toast('Błąd: ' + r.error.message); return; }
+
+  e.target.reset();
+  toast('Dodano podwykonawcę');
+  loadCloud();
+};
+
+window.payCost = async function(id){
+  await supabase.from('costs').update({status:'paid'}).eq('id', id);
+  toast('Oznaczono jako zapłacone');
+  loadCloud();
+};
+
+window.delSale = async function(id){
+  if(confirm('Usunąć fakturę?')){
+    await supabase.from('sales').delete().eq('id', id);
+    loadCloud();
+  }
+};
+
+window.delCost = async function(id){
+  if(confirm('Usunąć koszt?')){
+    await supabase.from('costs').delete().eq('id', id);
+    loadCloud();
+  }
+};
+
+window.delSub = async function(id){
+  if(confirm('Usunąć podwykonawcę?')){
+    await supabase.from('subcontractors').delete().eq('id', id);
+    loadCloud();
+  }
+};
+
+window.copyMsg = async function(){
+  let b = document.getElementById('messageBox');
+  b.select();
+  await navigator.clipboard.writeText(b.value);
+  toast('Skopiowano wiadomość');
+};
+
+window.exportCSV = function(){
+  let nl = String.fromCharCode(10);
+  let rows = [['typ','nr/nazwa','kontrahent','inwestycja','kwota','decyzja/status','termin','komentarz']];
+
+  db.sales.forEach(function(s){
+    rows.push(['sprzedaż',s.sale_no,s.client,s.project,s.amount,'',s.pay_date,s.note]);
+  });
+
+  db.costs.forEach(function(c){
+    rows.push(['koszt',c.cost_no,c.vendor,c.project,c.amount,dec(c.decision),c.due,c.comment]);
+  });
+
+  db.subs.forEach(function(s){
+    rows.push(['podwykonawca',s.name,s.nip,s.project,s.contract_value,s.status,s.payment_due,s.note]);
+  });
+
+  let csv = rows.map(function(r){
+    return r.map(function(v){
+      return '"' + String(v || '').replace(/"/g,'""') + '"';
+    }).join(';');
+  }).join(nl);
+
+  let a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], {type:'text/csv;charset=utf-8'}));
+  a.download = 'BossFlow_WIKAR_FINAL_2.csv';
+  a.click();
+};
+
+function go(page){
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.tab,.mnav').forEach(function(t){ t.classList.remove('active'); });
+  document.getElementById(page).classList.add('active');
+  document.querySelectorAll('[data-page="' + page + '"]').forEach(function(t){ t.classList.add('active'); });
+}
+
+document.querySelectorAll('.tab,.mnav').forEach(function(b){
+  b.onclick = function(){ go(b.dataset.page); };
+});
+
+loadCloud();
+</script>
+</body>
+</html>
